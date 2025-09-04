@@ -17,7 +17,6 @@ tags
 blackmagic_upgrade
 *.exe
 *.elf
-.vscode
 .gdb_history
 src/artifacts/
 
@@ -31,3 +30,7 @@ scripts/swolisten
 !/deps/*.wrap
 
 /.cache/
+
+.vscode/.cortex-debug.peripherals.state.json
+.vscode/.cortex-debug.registers.state.json
+.vscode/*.log

@@ -28,7 +28,7 @@
 
 /* Allow override in other platforms if needed */
 #ifndef GDB_PACKET_BUFFER_SIZE
-#define GDB_PACKET_BUFFER_SIZE 1024U
+#define GDB_PACKET_BUFFER_SIZE 16384U
 #endif
 
 /* Limit out packet string size to the maximum packet size before hexifying */

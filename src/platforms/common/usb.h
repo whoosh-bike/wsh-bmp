@@ -66,6 +66,7 @@ extern uint16_t usb_config;
 #endif
 
 void blackmagic_usb_init(void);
+void blackmagic_usb_deinit(void);
 
 /* Returns current usb configuration, or 0 if not configured. */
 uint16_t usb_get_config(void);

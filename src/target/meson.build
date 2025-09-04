@@ -48,6 +48,11 @@ target_common_sources = files(
 	'target.c',
 	'target_flash.c',
 	'target_probe.c',
+	'rt1020.c',
+	'rt1020_ram_driver_qspi.c',
+	'rt1020_ram_driver_emmc.c',
+#	'..' / '..' / 'deps' / 'bmp-ram-driver' / 'output' / 'rt1020_ram_driver_qspi.c',
+#	'..' / '..' / 'deps' / 'bmp-ram-driver' / 'output' / 'rt1020_ram_driver_emmc.c',
 )
 
 # Handle generic routines, used when low-level routines are not available
@@ -226,7 +231,8 @@ target_nrf = declare_dependency(
 
 target_nxp = declare_dependency(
 	sources: files(
-		'imxrt.c',
+		'rt1020.c',
+# 		'imxrt.c',
 		'kinetis.c',
 		'nxpke04.c',
 		's32k3xx.c',

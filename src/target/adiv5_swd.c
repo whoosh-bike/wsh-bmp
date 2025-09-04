@@ -445,16 +445,18 @@ uint32_t adiv5_swd_raw_access(adiv5_debug_port_s *dp, const uint8_t rnw, const u
 		return 0;
 	}
 
-	if (ack != SWD_ACK_OK) {
+	if (ack != SWD_ACK_OK) { // ack == 0
 		DEBUG_ERROR("SWD access has invalid ack %x\n", ack);
-		raise_exception(EXCEPTION_ERROR, "SWD invalid ACK");
+		// raise_exception(EXCEPTION_ERROR, "SWD invalid ACK"); // TODO exception disabled
+		dp->fault = ack;
+		return 0;
 	}
 
 	if (rnw) {
 		if (!swd_proc.seq_in_parity(&response, 32U)) { /* Give up on parity error */
 			dp->fault = 1U;
 			DEBUG_ERROR("SWD access resulted in parity error\n");
-			raise_exception(EXCEPTION_ERROR, "SWD parity error");
+			// raise_exception(EXCEPTION_ERROR, "SWD parity error"); // TODO exception disabled
 		}
 	} else
 		swd_proc.seq_out_parity(value, 32U);

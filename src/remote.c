@@ -316,6 +316,21 @@ static void remote_packet_process_general(char *packet, const size_t packet_len)
 		platform_target_clk_output_enable(packet[2] != '0');
 		remote_respond(REMOTE_RESP_OK, 0);
 		break;
+	case REMOTE_RST_DFU_STM:
+		reset_to_boot_stm();
+		break;
+	case REMOTE_RST_DFU_BMP:
+		reset_to_boot_bmp();
+		break;
+	case REMOTE_GET_LOC_VER:
+		remote_respond_string(REMOTE_RESP_OK, PLATFORM_IDENT PLATFORM_LOC_VERSION);
+		break;
+	case REMOTE_LED_TEST:
+		platform_led_test();
+		break;
+	case REMOTE_REBOOT:
+		platform_reboot();
+		break;
 	default:
 		remote_respond(REMOTE_RESP_ERR, REMOTE_ERROR_UNRECOGNISED);
 		break;

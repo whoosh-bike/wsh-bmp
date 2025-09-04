@@ -102,6 +102,12 @@
 #define REMOTE_NRST_SET      'Z'
 #define REMOTE_NRST_GET      'z'
 
+#define REMOTE_RST_DFU_STM	'3'	//!G3#
+#define REMOTE_RST_DFU_BMP	'4'	//!G4#
+#define REMOTE_GET_LOC_VER	'5'	//!G5#
+#define REMOTE_LED_TEST		'6'	//!G6#
+#define REMOTE_REBOOT		'7'	//!G7#
+
 #define REMOTE_START_STR                                                            \
 	(char[])                                                                        \
 	{                                                                               \

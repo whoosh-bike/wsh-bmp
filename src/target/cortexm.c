@@ -381,7 +381,8 @@ bool cortexm_probe(adiv5_access_port_s *ap)
 
 	switch (target->designer_code) {
 	case JEP106_MANUFACTURER_FREESCALE:
-		PROBE(imxrt_probe);
+		PROBE(mimxrt1020_probe);
+		// PROBE(imxrt_probe);
 		PROBE(kinetis_probe);
 		PROBE(s32k3xx_probe);
 		PROBE(ke04_probe);
@@ -777,6 +778,8 @@ static void cortexm_pc_write(target_s *target, const uint32_t val)
  */
 static void cortexm_reset(target_s *const target)
 {
+	platform_delay(3); // TODO delay for stability
+
 	/* Read DHCSR here to clear S_RESET_ST bit before reset */
 	target_mem32_read32(target, CORTEXM_DHCSR);
 	/* If the physical reset pin is not inhibited, use it */
@@ -800,6 +803,8 @@ static void cortexm_reset(target_s *const target)
 	/* If target needs to do something extra (see Atmel SAM4L for example) */
 	if (target->extended_reset != NULL)
 		target->extended_reset(target);
+
+	platform_delay(15);	// TODO Error erasing flash with vFlashErase packet without this delay
 
 	/* Wait for CORTEXM_DHCSR_S_RESET_ST to read 0, meaning reset released.*/
 	platform_timeout_s reset_timeout;

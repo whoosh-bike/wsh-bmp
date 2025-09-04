@@ -66,6 +66,11 @@ void blackmagic_usb_init(void)
 	nvic_enable_irq(USB_IRQ);
 }
 
+void blackmagic_usb_deinit(void)
+{
+	usbd_disconnect(usbdev, true);
+}
+
 uint16_t usb_get_config(void)
 {
 	return usb_config;

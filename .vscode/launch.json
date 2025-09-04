@@ -1,0 +1,95 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Local ST GDB Debug",
+			"type": "cortex-debug",
+			"request": "attach",
+			"servertype": "stlink",
+			"executable": "${workspaceFolder}/src/blackmagic.elf",
+			"target": "localhost:61234",
+			"remote": false,
+			"cwd": "${workspaceRoot}", 
+			"gdbPath": "arm-none-eabi-gdb",
+			"svdFile": "${workspaceFolder}/src/platforms/f411/STM32F411.svd",
+			"preLaunchTask": "Write to Flash MCU",
+			"autorun": [
+				"any gdb commands to initiate your environment, if it is needed"
+			]
+		},
+		{
+			"name": "BMP Load & Debug",
+			"type": "cortex-debug",
+			"request": "launch",
+			"servertype": "bmp",
+            "runToEntryPoint": "main",
+            "executable": "${workspaceFolder}/src/blackmagic.elf",
+            "remote": false,
+			"cwd": "${workspaceRoot}",
+            "svdFile": "${workspaceFolder}/src/platforms/f411/STM32F411.svd",
+			"windows": {
+				"BMPGDBSerialPort": "\\\\.\\COM54",
+				"gdbPath": "arm-none-eabi-gdb",
+			},
+			"linux": {},
+			"autorun": [
+				"load"
+				],
+            //"showDevDebugOutput": true
+		},
+		{
+			"name": "BMP Attach Debug",
+			"type": "cortex-debug",
+			"request": "attach",
+			"servertype": "bmp",
+            "runToEntryPoint": "main",
+            "executable": "${workspaceFolder}/src/blackmagic.elf",
+            "remote": false,
+			"cwd": "${workspaceRoot}",
+            "svdFile": "${workspaceFolder}/src/platforms/f411/STM32F411.svd",
+			"windows": {
+				"BMPGDBSerialPort": "\\\\.\\COM54",
+				"gdbPath": "arm-none-eabi-gdb",
+			},
+			"linux": {}
+            //"showDevDebugOutput": true
+		},
+		{
+			"name": "Boot Load & Debug",
+			"type": "cortex-debug",
+			"request": "launch",
+			"servertype": "bmp",
+            "runToEntryPoint": "main",
+            "executable": "${workspaceFolder}/src/blackmagic_dfu.elf",
+            "remote": false,
+			"cwd": "${workspaceRoot}",
+            "svdFile": "${workspaceFolder}/src/platforms/f411/STM32F411.svd",
+			"windows": {
+				"BMPGDBSerialPort": "\\\\.\\COM54",
+				"gdbPath": "arm-none-eabi-gdb",
+			},
+			"linux": {},
+			"autorun": [
+				"load"
+				],
+            //"showDevDebugOutput": true
+		},
+		{
+			"name": "Boot Attach",
+			"type": "cortex-debug",
+			"request": "attach",
+			"servertype": "bmp",
+            "runToEntryPoint": "main",
+            "executable": "${workspaceFolder}/src/blackmagic_dfu.elf",
+            "remote": false,
+			"cwd": "${workspaceRoot}",
+            "svdFile": "${workspaceFolder}/src/platforms/f411/STM32F411.svd",
+			"windows": {
+				"BMPGDBSerialPort": "\\\\.\\COM54",
+				"gdbPath": "arm-none-eabi-gdb",
+			},
+			"linux": {}
+            //"showDevDebugOutput": true
+		}
+	]
+}

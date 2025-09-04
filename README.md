@@ -356,3 +356,13 @@ Meson will automatically detect this and re-clone the dependency at the version 
 ## Contributing and reporting issues
 
 Take a look at out contribution guidelines in [CONTRIBUTING](CONTRIBUTING.md).
+
+
+## Custom F411 build
+
+```sh
+git clone --recursive https://github.com/blackmagic-debug/blackmagic.git
+
+meson setup build --cross-file=cross-file/f411.ini -Dbmd_bootloader=true
+meson compile -C build
+```

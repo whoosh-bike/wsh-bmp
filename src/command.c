@@ -719,7 +719,7 @@ static bool cmd_swo_enable(int argc, const char **argv)
 	const swo_coding_e capture_mode = swo_manchester;
 #elif SWO_ENCODING == 2
 	const swo_coding_e capture_mode = swo_nrz_uart;
-#elif SWO_ENCODING == 3
+#else
 	swo_coding_e capture_mode = swo_none;
 #endif
 	/* Set up the presumed baudrate for the stream */
